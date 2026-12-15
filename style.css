@@ -251,3 +251,7 @@ main{position:relative}
 .capa{padding-bottom:64px}
 .grupos{margin-top:0;padding-top:56px}
 @media(min-width:900px){.capa{padding-bottom:72px}.grupos{padding-top:64px}}
+.consent{flex-wrap:wrap;gap:10px 10px;align-items:center}
+.consent>span{flex:1 1 100%!important}
+.consent button{flex:1 1 0;white-space:nowrap}
+@media(min-width:560px){.consent>span{flex:1 1 220px!important}.consent button{flex:none}}
