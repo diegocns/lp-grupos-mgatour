@@ -1,7 +1,7 @@
 /* Tudo que é editável fica aqui: links dos grupos, integrações e vagas. */
 window.MGA = {
-  webhook: "",   // URL do webhook (Make) que recebe o lead. Vazio = só abre o grupo.
-  pixelId: "",   // Meta Pixel da MGA Tour. Vazio = pixel desligado.
+  webhook: "https://mgatour.com.br/api/lead",   // mesmo endpoint da LP atual (mgatour.com.br/grupos)
+  pixelId: "746979647617277",   // mesmo Pixel da LP atual
   privacidade: "https://mgatour.com.br/privacidade.html",
   whatsapp: "5561981506550", // atendimento no privado
 

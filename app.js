@@ -31,7 +31,7 @@
 
   function enviar(dados) {
     if (!C.webhook) return Promise.resolve();
-    return fetch(C.webhook, { method: "POST", keepalive: true, headers: { "content-type": "application/json" },
+    return fetch(C.webhook, { method: "POST", keepalive: true, headers: { "content-type": "text/plain;charset=UTF-8" },
       body: JSON.stringify(Object.assign({ pagina: location.pathname, utm: UTM, origem: "lp-grupos" }, dados)) });
   }
   function jaCad() { try { return localStorage.getItem(CAD) === "1"; } catch (x) { return false; } }
