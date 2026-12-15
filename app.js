@@ -14,7 +14,7 @@
   if (escolha === null) {
     var bar = document.createElement("div");
     bar.className = "consent";
-    bar.innerHTML = '<span style="flex:1 1 220px">Usamos cookies para medir nossos anúncios. <a href="' + (C.privacidade || "#") + '">Saiba mais</a>.</span><button type="button" data-c="nao">Recusar</button><button type="button" class="ok" data-c="sim">Aceitar</button>';
+    bar.innerHTML = '<span style="flex:1 1 220px">Usamos cookies para medir anúncios. <a href="' + (C.privacidade || "#") + '">Saiba mais</a>.</span><button type="button" data-c="nao">Recusar</button><button type="button" class="ok" data-c="sim">Aceitar</button>';
     bar.addEventListener("click", function (ev) {
       var c = ev.target.getAttribute("data-c"); if (!c) return;
       try { localStorage.setItem(CHAVE, c); } catch (x) {}

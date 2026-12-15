@@ -255,3 +255,7 @@ main{position:relative}
 .consent>span{flex:1 1 100%!important}
 .consent button{flex:1 1 0;white-space:nowrap}
 @media(min-width:560px){.consent>span{flex:1 1 220px!important}.consent button{flex:none}}
+.consent{padding:10px 12px;gap:8px;font-size:.74rem;border-radius:14px;bottom:12px;left:12px;right:12px}
+.consent>span{white-space:nowrap}
+.consent button{min-height:34px;font-size:.74rem;padding:0 14px}
+@media(min-width:560px){.consent{font-size:.8rem}}
