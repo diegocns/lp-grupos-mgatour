@@ -30,9 +30,14 @@
   var dlg = document.getElementById("cad"), form = document.getElementById("cad-form"), erro = document.getElementById("cad-erro"), alvo = null;
 
   function enviar(dados) {
+    var corpo = Object.assign({ pagina: location.pathname, utm: UTM, origem: "lp-grupos" }, dados);
+    // copia para o Make, sem segurar a pessoa; form-urlencoded chega la com os campos ja separados
+    if (C.webhookMake && !corpo.site) {
+      try { fetch(C.webhookMake, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(corpo) }).catch(function () {}); } catch (x) {}
+    }
     if (!C.webhook) return Promise.resolve();
     return fetch(C.webhook, { method: "POST", keepalive: true, headers: { "content-type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify(Object.assign({ pagina: location.pathname, utm: UTM, origem: "lp-grupos" }, dados)) });
+      body: JSON.stringify(corpo) });
   }
   function jaCad() { try { return localStorage.getItem(CAD) === "1"; } catch (x) { return false; } }
   function abrirGrupo(g) {
