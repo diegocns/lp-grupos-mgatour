@@ -1,7 +1,7 @@
 /* Tudo que é editável fica aqui: links dos grupos, integrações e vagas. */
 window.MGA = {
   webhook: "https://mgatour.com.br/api/lead",   // mesmo endpoint da LP atual (mgatour.com.br/grupos)
-  webhookMake: "https://hook.us2.make.com/8ekdtsrfae6irk3son63ofcpkt7kqkdd",
+  webhookMake: "",   // vazio de proposito: o /api/lead ja repassa ao Make; enviar daqui duplicava o lead
   pixelId: "746979647617277",   // mesmo Pixel da LP atual
   privacidade: "https://mgatour.com.br/privacidade.html",
   whatsapp: "5561981506550", // atendimento no privado
