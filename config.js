@@ -7,7 +7,7 @@ window.MGA = {
   whatsapp: "5561981506550", // atendimento no privado
 
   grupos: {
-    nacional:      "https://chat.whatsapp.com/FzwzPQg1LxREpgqgEKfvPw",
+    nacional:      "https://chat.whatsapp.com/Cnj5zkC7mSu23Xx5uw3bAN",
     internacional: "https://chat.whatsapp.com/BYSGMarmR5cJr36FFPOJ2s",
     executiva:     "https://chat.whatsapp.com/Bk49H95wsCD6lUAeQZ8Bjn",
     resorts:       "https://chat.whatsapp.com/ItjANLZL8JW7gEigaLHMF5"
