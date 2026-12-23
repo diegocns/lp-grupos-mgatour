@@ -259,3 +259,5 @@ main{position:relative}
 .consent>span{white-space:nowrap}
 .consent button{min-height:34px;font-size:.74rem;padding:0 14px}
 @media(min-width:560px){.consent{font-size:.8rem}}
+
+.cad{color-scheme:dark;scrollbar-width:thin;scrollbar-color:rgba(194,169,107,.45) transparent}

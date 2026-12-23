@@ -51,16 +51,17 @@
     botoes[i].addEventListener("click", function () {
       var g = this.getAttribute("data-entrar");
       if (!dlg || typeof dlg.showModal !== "function") { abrirGrupo(g); return; }
-      if (jaCad()) {
-        var salvo = null; try { salvo = JSON.parse(localStorage.getItem(DADOS) || "null"); } catch (x) {}
-        if (salvo) { try { enviar(Object.assign({}, salvo, { grupo: g, repetido: 1 })).catch(function () {}); } catch (x) {} }
-        abrirGrupo(g); return;
-      }
       alvo = g;
       document.getElementById("cad-g").textContent = this.closest(".grupo").querySelector("strong").textContent;
       erro.textContent = "";
+      // quem já se cadastrou vê o formulário preenchido e só confirma
+      var salvo = null; try { salvo = jaCad() && JSON.parse(localStorage.getItem(DADOS) || "null"); } catch (x) {}
+      if (salvo) {
+        form.nome.value = salvo.nome || ""; form.email.value = salvo.email || ""; form.pergunta.value = salvo.pergunta || "";
+        form.telefone.value = salvo.telefone || ""; form.telefone.dispatchEvent(new Event("input"));
+      }
       dlg.showModal();
-      setTimeout(function () { form.nome.focus(); }, 50);
+      setTimeout(function () { (salvo ? form.querySelector("button[type=submit]") : form.nome).focus(); }, 50);
     });
   }
 
@@ -80,16 +81,16 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { erro.textContent = "Confira o e-mail."; form.email.focus(); return; }
       if (tel.length < 10) { erro.textContent = "Coloque o WhatsApp com DDD."; form.telefone.focus(); return; }
       erro.textContent = ""; bt.disabled = true; bt.textContent = "Entrando...";
-      var g = alvo, foi = false;
+      var g = alvo, foi = false, repetido = jaCad();
       var segue = function () {
         if (foi) return; foi = true;
         try { localStorage.setItem(CAD, "1"); localStorage.setItem(DADOS, JSON.stringify({ nome: nome, email: email, telefone: tel, pergunta: form.pergunta.value.trim() })); } catch (x) {}
-        if (window.fbq) { try { fbq("track", "Lead", { content_name: "grupo-" + g, content_category: "grupos-ofertas" }); } catch (x) {} }
+        if (window.fbq && !repetido) { try { fbq("track", "Lead", { content_name: "grupo-" + g, content_category: "grupos-ofertas" }); } catch (x) {} }
         abrirGrupo(g);
         setTimeout(function () { bt.disabled = false; bt.textContent = "Entrar no grupo"; dlg.close(); }, 1500);
       };
       try {
-        enviar({ nome: nome, email: email, telefone: tel, pergunta: form.pergunta.value.trim(), site: form.site.value, grupo: g }).then(segue, segue);
+        enviar({ nome: nome, email: email, telefone: tel, pergunta: form.pergunta.value.trim(), site: form.site.value, grupo: g, repetido: repetido ? 1 : 0 }).then(segue, segue);
       } catch (x) { segue(); }
       setTimeout(segue, 2500); // nunca prende a pessoa
     });
